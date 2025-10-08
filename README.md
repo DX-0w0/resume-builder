@@ -14,10 +14,11 @@ pip3 --version (installed with python3)
 pip3 install -r requirements.txt
 ```
 
-### Install to local package folder rather than global, default suggested name is `venv`
+### Install to local package folder rather than global, default suggested name is `venv`. When activated it will show an additonal folder marker in the terminal. When you're done `deactivate`.
 ```
 python3 -m venv <folder_name>
 source <folder_name>/bin/activate
+deactivate 
 ```
 
 ### Install the packages, the -r `requirement`
