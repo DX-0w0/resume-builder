@@ -23,7 +23,7 @@ function App() {
     formData.append('job_description', jobDescription);
 
     try {
-      const response = await axios.post('http://localhost:5000/transcribe', formData, {
+      const response = await axios.post('http://localhost:3000/transcribe', formData, {
         responseType: 'blob',
       });
 
