@@ -8,7 +8,7 @@ const cors = require('cors')
 const { GoogleGenAI } = require('@google/genai')
 
 const app = express()
-const port = process.env.PORT || 3000
+const port = process.env.SERVER_PORT || 3000
 
 // Enable CORS for all routes
 app.use(cors())

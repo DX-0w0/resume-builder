@@ -60,4 +60,4 @@ def transcribe_resume():
     return send_file("improved_resume.docx", as_attachment=True)
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True, host='localhost', port=int(os.environ.get("SERVER_PORT", 3000)))
