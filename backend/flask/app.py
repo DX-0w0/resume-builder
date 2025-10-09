@@ -36,25 +36,25 @@ def transcribe_resume():
         return jsonify({"error": "Unsupported file type"}), 400
 
     # Use the Gemini API to improve the resume
-    model = genai.GenerativeModel('gemini-pro')
-    prompt = f"""
-    Analyze the following resume and job description.
-    Improve the resume by incorporating keywords from the job description
-    to make it more likely to pass an Applicant Tracking System (ATS).
-    Keep the original format and structure of the resume.
-    Preserve any links found in the resume.
+    # model = genai.GenerativeModel('gemini-pro')
+    # prompt = f"""
+    # Analyze the following resume and job description.
+    # Improve the resume by incorporating keywords from the job description
+    # to make it more likely to pass an Applicant Tracking System (ATS).
+    # Keep the original format and structure of the resume.
+    # Preserve any links found in the resume.
 
-    Resume:
-    {resume_text}
+    # Resume:
+    # {resume_text}
 
-    Job Description:
-    {job_description}
-    """
-    response = model.generate_content(prompt)
+    # Job Description:
+    # {job_description}
+    # """
+    # response = model.generate_content(prompt)
 
     # Create a new DOCX file with the improved resume
     new_resume_doc = Document()
-    new_resume_doc.add_paragraph(response.text)
+    new_resume_doc.add_paragraph(resume_text)
     new_resume_doc.save("improved_resume.docx")
 
     return send_file("improved_resume.docx", as_attachment=True)
