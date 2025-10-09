@@ -6,14 +6,16 @@ function App() {
   const [resume, setResume] = useState(null);
   const [jobDescription, setJobDescription] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [isDownloaded, setIsDownloaded] = useState(false);
+  const [downloadUrl, setDownloadUrl] = useState('');
 
   const handleResumeChange = (e) => {
     setResume(e.target.files[0]);
+    setDownloadUrl('');
   };
 
   const handleJobDescriptionChange = (e) => {
     setJobDescription(e.target.value);
+    setDownloadUrl('');
   };
 
   const handleTranscription = async () => {
@@ -30,13 +32,7 @@ function App() {
       console.log('Transcription response:', response);
 
       const url = window.URL.createObjectURL(new Blob([response.data]));
-      const link = document.createElement('a');
-      link.href = url;
-      link.setAttribute('download', 'improved_resume.docx');
-      document.body.appendChild(link);
-      link.click();
-      setIsDownloaded(true);
-      setTimeout(() => setIsDownloaded(false), 5000);
+      setDownloadUrl(url);
     } catch (error) {
       console.error('Error transcribing resume:', error);
     } finally {
@@ -53,8 +49,10 @@ function App() {
         value={jobDescription}
         onChange={handleJobDescriptionChange}
       />
-      {isDownloaded ? (
-        <button disabled>Downloaded</button>
+      {downloadUrl ? (
+        <a href={downloadUrl} download="improved_resume.docx">
+          <button>Download</button>
+        </a>
       ) : (
         <button onClick={handleTranscription} disabled={!resume || !jobDescription || isLoading}>
           {isLoading ? 'Loading...' : 'Transcribe'}
