@@ -63,14 +63,24 @@ app.post('/transcribe', upload.single('resume'), async (req, res) => {
 
     // Prepare the prompt for the AI model
     const prompt = `
-      Job Description: ${jobDescription}
-      Resume: ${resumeText}
-      
-      Analyze the following resume and job description.
-      Improve the resume by incorporating keywords from the job description
-      to make it more likely to pass an Applicant Tracking System (ATS).
-      Keep the original format and structure of the resume.
-      Preserve any links found in the resume.
+      **Goal:** Analyze the provided resume and job description to strategically incorporate keywords from the job description into the resume to optimize it for Applicant Tracking Systems (ATS) while maintaining its original structure and formatting.
+
+      **Instructions:**
+      1.  **Analyze** the provided **${resumeText}** and the **${jobDescription}**.
+      2.  **Identify** high-value keywords, required skills, and key responsibilities from the **${jobDescription}**.
+      3.  **Improve** the **${resumeText}** by integrating these keywords, primarily by modifying bullet points in the "Experience" or "Skills" sections to create a stronger match.
+      4.  **Preserve** the original format, layout, and structure of the resume. Do not change section titles, font styling, or overall design.
+      5.  **Preserve** any hyperlinks or contact information found in the original resume text.
+      6.  **Do NOT** include any indication, highlights, or notes showing where the changes were made.
+      7.  **Output Format Constraint:** Return the final, revised resume text **only**, without any additional commentary or explanations.
+
+      **Input Data:**
+
+      **[RESUME TEXT]:**
+      ${resumeText}
+
+      **[JOB DESCRIPTION TEXT]:**
+      ${jobDescription}
     `
 
     // Generate content with the model
